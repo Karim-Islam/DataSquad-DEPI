@@ -1,0 +1,7 @@
+# Python 3.11 virtual environment for local work (extract + tools)
+yfinance>=0.2.54
+pandas>=2.1
+azure-identity>=1.17
+azure-storage-file-datalake>=12.16
+python-dotenv>=1.0
+# dbt goes in its own environment (see README, Phase 4): pip install dbt-synapse

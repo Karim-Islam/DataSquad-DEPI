@@ -1,0 +1,18 @@
+# No secrets here: every value comes from environment variables (see .env.example).
+# Windows PowerShell: run  . ..\..\tools\load_env.ps1  first, then  dbt debug --profiles-dir .
+stock_indicators:
+  target: dev
+  outputs:
+    dev:
+      type: synapse
+      driver: "ODBC Driver 18 for SQL Server"
+      host: "{{ env_var('SYN_WORKSPACE') }}.sql.azuresynapse.net"
+      port: 1433
+      database: "{{ env_var('SYN_DEDICATED_POOL') }}"
+      schema: dbt
+      authentication: sql
+      user: "{{ env_var('SYN_USER') }}"
+      password: "{{ env_var('SYN_PASSWORD') }}"
+      encrypt: true
+      trust_cert: false
+      threads: 4

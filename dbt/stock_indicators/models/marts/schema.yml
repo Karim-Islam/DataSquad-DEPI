@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: dim_ticker
+    description: One row per ticker with company and sector.
+    columns:
+      - name: ticker
+        tests: [unique, not_null]
+      - name: sector
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Information Technology', 'Communication Services', 'Consumer Discretionary',
+                         'Consumer Staples', 'Financials', 'Health Care', 'Energy', 'Industrials',
+                         'Utilities', 'Materials']
+
+  - name: fact_prices
+    description: Daily open, high, low, close, adjusted close and volume. Grain = ticker + trade_date.
+    columns:
+      - name: price_key
+        description: ticker|trade_date
+        tests: [unique, not_null]
+      - name: ticker
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ticker')
+                field: ticker
+      - name: trade_date
+        tests: [not_null]
+      - name: close
+        tests: [not_null]
+
+  - name: fct_indicators
+    description: Returns, moving averages, volatility and RSI per ticker and trading day.
+    columns:
+      - name: price_key
+        tests: [unique, not_null]
+      - name: ticker
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ticker')
+                field: ticker
+      - name: is_warm
+        description: 1 from the 50th trading day of each ticker; reports use only warm rows.

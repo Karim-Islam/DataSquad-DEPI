@@ -1,0 +1,28 @@
+name: stock_indicators
+version: "1.0.0"
+config-version: 2
+profile: stock_indicators
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # 7 calendar days = the last 5 trading days. Corrections inside this window overwrite Gold.
+  lookback_days: 7
+  # delete+insert on the key gives the same result as MERGE and works on every dbt-synapse
+  # version. To try MERGE:  dbt run --vars '{incremental_strategy: merge}'
+  incremental_strategy: "delete+insert"
+
+models:
+  stock_indicators:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+    reporting:
+      +schema: reporting
+      +materialized: view

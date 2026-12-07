@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Landing tables loaded by sql/03_load.sql (COPY INTO from the data lake).
+    schema: raw
+    tables:
+      - name: indicators
+        description: Silver output of the Spark job - one row per ticker and trading day, full history.
+      - name: tickers
+        description: The 50 tickers with company name and sector (config/tickers.csv).

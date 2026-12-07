@@ -1,0 +1,23 @@
+# One container running "airflow standalone" (web server + scheduler + SQLite metadata).
+# Enough for a project demo and much lighter than the 6-container production compose file.
+#   docker compose up -d --build
+#   docker compose exec airflow cat /opt/airflow/standalone_admin_password.txt   (user: admin)
+#   open http://localhost:8080
+services:
+  airflow:
+    build: .
+    image: depi-p11-airflow:latest
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: "utc"
+      P11_PROJECT_DIR: /opt/airflow/project
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ..:/opt/airflow/project
+    restart: unless-stopped
