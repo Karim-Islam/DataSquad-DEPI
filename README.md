@@ -105,7 +105,8 @@ Full rebuild if ever needed: `dbt build --full-refresh --profiles-dir .`
 ## Phase 6 - Power BI (Support D)
 
 Get Data > Azure Synapse Analytics SQL > server `<workspace>.sql.azuresynapse.net`, database =
-Dedicated pool name, **Import**, Database login (`SYN_USER`). Load `reporting.vw_*` and `marts.dim_ticker`.
+Dedicated pool name, **Import**, sign in with **Organizational account** (your DEPI email; Windows
+credentials do not work). Load `reporting.vw_*` and `marts.dim_ticker`.
 Save as `docs/dashboard.pbix`. After refresh the pool can be paused.
 
 ## Phase 7 - Airflow (Builder A)
