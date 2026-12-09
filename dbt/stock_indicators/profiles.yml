@@ -10,9 +10,11 @@ stock_indicators:
       port: 1433
       database: "{{ env_var('SYN_DEDICATED_POOL') }}"
       schema: dbt
-      authentication: sql
-      user: "{{ env_var('SYN_USER') }}"
-      password: "{{ env_var('SYN_PASSWORD') }}"
+      # SYN_AUTH=CLI (default): uses your `az login` session, no password needed on a laptop.
+      # SYN_AUTH=sql: uses SYN_USER / SYN_PASSWORD (e.g. inside the Airflow container).
+      authentication: "{{ env_var('SYN_AUTH', 'CLI') }}"
+      user: "{{ env_var('SYN_USER', '') }}"
+      password: "{{ env_var('SYN_PASSWORD', '') }}"
       encrypt: true
       trust_cert: false
       threads: 4
