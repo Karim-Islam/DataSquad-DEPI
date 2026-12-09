@@ -1,11 +1,11 @@
 -- Phase 3 - load Silver Parquet into the warehouse. Safe to re-run: TRUNCATE first, so the
--- row count never doubles. Replace <storage_account> once with your storage account name.
+-- row count never doubles. Replace gold5432 once with your storage account name.
 -- Prerequisite: the workspace managed identity has "Storage Blob Data Contributor" on the account.
 
 TRUNCATE TABLE raw.indicators;
 
 COPY INTO raw.indicators
-FROM 'https://<storage_account>.dfs.core.windows.net/curated/indicators/*.parquet'
+FROM 'https://gold5432.dfs.core.windows.net/curated/indicators/*.parquet'
 WITH (
     FILE_TYPE  = 'PARQUET',
     CREDENTIAL = (IDENTITY = 'Managed Identity')
@@ -19,7 +19,7 @@ FROM raw.indicators;
 TRUNCATE TABLE raw.tickers;
 
 COPY INTO raw.tickers (ticker, company, sector)
-FROM 'https://<storage_account>.dfs.core.windows.net/raw/reference/tickers.csv'
+FROM 'https://gold5432.dfs.core.windows.net/raw/reference/tickers.csv'
 WITH (
     FILE_TYPE  = 'CSV',
     FIRSTROW   = 2,
