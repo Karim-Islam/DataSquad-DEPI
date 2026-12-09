@@ -9,10 +9,9 @@ models:
       - name: sector
         tests:
           - accepted_values:
-              arguments:
-                values: ['Information Technology', 'Communication Services', 'Consumer Discretionary',
-                         'Consumer Staples', 'Financials', 'Health Care', 'Energy', 'Industrials',
-                         'Utilities', 'Materials']
+              values: ['Information Technology', 'Communication Services', 'Consumer Discretionary',
+                       'Consumer Staples', 'Financials', 'Health Care', 'Energy', 'Industrials',
+                       'Utilities', 'Materials']
 
   - name: fact_prices
     description: Daily open, high, low, close, adjusted close and volume. Grain = ticker + trade_date.
@@ -24,12 +23,12 @@ models:
         tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_ticker')
-                field: ticker
+              to: ref('dim_ticker')
+              field: ticker
       - name: trade_date
         tests: [not_null]
       - name: close
+        quote: true   # CLOSE is a reserved word in T-SQL
         tests: [not_null]
 
   - name: fct_indicators
@@ -41,8 +40,7 @@ models:
         tests:
           - not_null
           - relationships:
-              arguments:
-                to: ref('dim_ticker')
-                field: ticker
+              to: ref('dim_ticker')
+              field: ticker
       - name: is_warm
         description: 1 from the 50th trading day of each ticker; reports use only warm rows.
