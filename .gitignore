@@ -1,0 +1,23 @@
+# secrets
+.env
+*.pbix.bak
+# python
+.venv/
+.dbt-venv/
+__pycache__/
+*.pyc
+# local data and logs
+data/
+logs/*.log
+# dbt
+dbt/stock_indicators/target/
+dbt/stock_indicators/dbt_packages/
+dbt/stock_indicators/logs/
+dbt/stock_indicators/.user.yml
+# airflow
+airflow/logs/
+airflow/airflow_home/
+# OS
+Thumbs.db
+desktop.ini
+~$*
