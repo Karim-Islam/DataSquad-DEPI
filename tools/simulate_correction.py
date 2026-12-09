@@ -23,6 +23,12 @@ try:
 except ImportError:
     pass
 
+# Blank AZURE_* lines in .env would make DefaultAzureCredential try a service principal and fail.
+# Drop them so the `az login` session is used on a laptop.
+for _var in ("AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"):
+    if not os.environ.get(_var):
+        os.environ.pop(_var, None)
+
 
 def main():
     p = argparse.ArgumentParser()
