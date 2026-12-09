@@ -37,7 +37,7 @@ All windows are **row based** (`PARTITION BY ticker ORDER BY trade_date`), so "2
 | fact_prices | HASH(ticker), columnstore | price_key, ticker, trade_date, open, high, low, close, adj_close, volume, extracted_at, dbt_loaded_at |
 | fct_indicators | HASH(ticker), columnstore | price_key, ticker, trade_date, close, ret, ma20, ma50, vol20, rsi14, row_num, is_warm, dbt_loaded_at |
 
-`dbt_loaded_at` = when dbt last wrote the row. After an incremental run only the lookback window (last 7 calendar days = 5 trading days) has a new timestamp.
+`dbt_loaded_at` = when dbt last wrote the row. After an incremental run only the lookback window (7 calendar days back from the latest trade date, inclusive: usually 5-6 trading days, 6 in the 9 Dec 2026 demo) has a new timestamp.
 
 ## Reporting - schema `reporting` (dbt views, rounded for display)
 
