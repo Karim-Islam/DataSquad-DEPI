@@ -3,7 +3,7 @@
 # In Synapse Studio import spark/nb_indicators.ipynb (Develop > + > Import). This cell is the
 # PARAMETERS cell: the Synapse pipeline (and Airflow through it) overrides these values.
 run_date = "2026-12-04"            # the run being processed (only used for logging here)
-storage_account = "<storage account name>"
+storage_account = "gold5432"
 raw_container = "raw"
 curated_container = "curated"
 
