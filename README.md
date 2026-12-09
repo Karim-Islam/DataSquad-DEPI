@@ -70,11 +70,20 @@ and `sql/04_checks.sql`.
 
 ## Synapse pipeline `pl_daily` (used by Airflow)
 
-Synapse Studio > Integrate > + > Pipeline, name `pl_daily`:
-1. Activity **Notebook** -> `nb_indicators`, Spark pool = yours.
-2. Activity **Script** (after the notebook succeeds) -> linked service = the Dedicated pool,
-   script = the contents of `sql/03_load.sql`.
-3. Publish all. Test with Add trigger > Trigger now.
+Built and tested on 8 Dec 2026 (run time about 4.5 min). Two activities:
+1. **Notebook** `nb_indicators` -> `nb_indicators`, Spark pool `sparkp11`.
+2. **SQL pool stored procedure** `load_warehouse` (runs only if the notebook succeeds) -> SQL pool `sqlp11`,
+   procedure `audit.usp_load_raw` = the same load as `sql/03_load.sql`, created by `sql/05_load_procedure.sql`.
+   This activity needs no extra linked service.
+
+One-time setup in the Dedicated pool (the pipeline runs as the workspace managed identity):
+```sql
+CREATE USER [gold234] FROM EXTERNAL PROVIDER;
+EXEC sp_addrolemember 'db_owner', 'gold234';
+-- then run sql/05_load_procedure.sql
+```
+Test: Integrate > pl_daily > Add trigger > Trigger now, then Monitor > Pipeline runs (status Succeeded).
+If `03_load.sql` changes, drop and re-create the procedure (`DROP PROCEDURE audit.usp_load_raw;` then 05).
 
 ## Phase 4-5 - dbt (Builder B)
 
@@ -83,7 +92,7 @@ dbt uses its own environment to avoid version clashes:
 ```powershell
 py -3.11 -m venv .dbt-venv
 .\.dbt-venv\Scripts\Activate.ps1
-pip install dbt-synapse          # needs "ODBC Driver 18 for SQL Server" installed on Windows
+pip install "dbt-core~=1.8.0" "dbt-fabric~=1.8.0" "dbt-synapse==1.8.5"   # pinned: dbt 2.x is not supported by dbt-synapse; needs ODBC Driver 18
 . .\tools\load_env.ps1
 cd dbt\stock_indicators
 dbt debug --profiles-dir .       # must end with "All checks passed!"
