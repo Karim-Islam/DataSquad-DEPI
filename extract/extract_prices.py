@@ -39,6 +39,12 @@ try:  # .env is optional; inside Airflow the variables come from the container
 except ImportError:
     pass
 
+# Blank AZURE_* lines in .env would make DefaultAzureCredential try a service principal and fail.
+# Drop them so the `az login` session is used on a laptop.
+for _var in ("AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"):
+    if not os.environ.get(_var):
+        os.environ.pop(_var, None)
+
 PAUSE_SECONDS = float(os.getenv("EXTRACT_PAUSE_SECONDS", "2"))
 MAX_ATTEMPTS = int(os.getenv("EXTRACT_MAX_ATTEMPTS", "5"))
 
@@ -55,6 +61,9 @@ def setup_logging(run_date: str) -> Path:
                   logging.StreamHandler(sys.stdout)],
         force=True,
     )
+    # Keep the log readable: hide the Azure SDK's per-request HTTP lines and yfinance chatter.
+    for noisy in ("azure", "yfinance", "urllib3"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
     return log_path
 
 
