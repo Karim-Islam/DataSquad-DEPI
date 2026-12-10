@@ -12,6 +12,12 @@ import requests
 from azure.identity import DefaultAzureCredential
 
 API = "2020-12-01"
+
+# Blank AZURE_* values (from an empty .env line) would make DefaultAzureCredential try a
+# service principal and fail. Drop them so the container's `az login` session is used.
+for _var in ("AZURE_TENANT_ID", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET"):
+    if not os.environ.get(_var):
+        os.environ.pop(_var, None)
 log = logging.getLogger(__name__)
 
 

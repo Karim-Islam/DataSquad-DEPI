@@ -20,4 +20,9 @@ services:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ..:/opt/airflow/project
+      # Azure CLI sign-in (2_azure_login.bat) - Spark/load and dbt use it, like `az login` on the laptop
+      - azure_login:/home/airflow/.azure
     restart: unless-stopped
+
+volumes:
+  azure_login:
