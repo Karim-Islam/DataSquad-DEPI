@@ -111,7 +111,14 @@ Save as `docs/dashboard.pbix`. After refresh the pool can be paused.
 
 ## Phase 7 - Airflow (Builder A)
 
-Needs Docker Desktop (WSL2 backend on Windows) and a filled-in `.env` including the AZURE_* service principal.
+Needs Docker Desktop (WSL2 backend on Windows) and a filled-in `.env`. No secrets are needed: the container has
+the Azure CLI and signs in once with your own account (`az login --use-device-code`); the sign-in is kept in a
+Docker volume. Double-click the launchers in `airflow/` in order:
+`1_start_airflow.bat`, `2_azure_login.bat`, `3_holiday_test.bat`, then (Dedicated pool resumed)
+`4_switch_on_dag.bat` and `5_check_runs.bat`. `6_stop_airflow.bat` stops the container.
+Each launcher also writes its output to `airflow/test_output/`.
+`resume_sql_pool.bat` / `pause_sql_pool.bat` resume and pause the Dedicated pool with the same sign-in.
+Test results from 10 Dec 2026: `docs/airflow_test_run.md`.
 
 ```powershell
 cd airflow

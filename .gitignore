@@ -17,6 +17,7 @@ dbt/stock_indicators/.user.yml
 # airflow
 airflow/logs/
 airflow/airflow_home/
+airflow/test_output/
 # OS
 Thumbs.db
 desktop.ini
